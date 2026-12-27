@@ -24,7 +24,15 @@
 
 > **ملاحظة حول الإعدادات:** يمكنك تعديل اسم التطبيق أو الرابط أو روابط التواصل أو عدد المقالات في ملف واحد فقط: `src/config/blogConfig.ts`.
 
-## استخراج ملف APK جاهز للتثبيت (أو AAB لمتجر Google Play)
+## استخراج ملف APK تلقائياً عبر GitHub Actions (مجاني وبدون EAS)
+تم إعداد سير عمل جاهز في `.github/workflows/build-apk.yml` يبني ملف **`.apk`** جاهزاً للتثبيت تلقائياً:
+1. يعمل تلقائياً عند كل `push` على الفرع `main`، أو عند إنشاء Tag يبدأ بـ `v` (مثل `v1.0.0`).
+2. يمكنك أيضاً تشغيله يدوياً في أي وقت من تبويب **Actions** ← **Build Android APK** ← **Run workflow**.
+3. بعد انتهاء البناء، ستجد ملف **`nagaa-aleisawiya-release.apk`** داخل:
+   - تبويب **Artifacts** في صفحة التشغيل (لمدة 30 يوماً).
+   - أو قسم **Releases** إذا شغّلت البناء على Tag أو فعّلت خيار `create_release`.
+
+## استخراج ملف APK جاهز للتثبيت (أو AAB لمتجر Google Play) عبر EAS
 باستخدام **EAS Build**:
 ```bash
 npm install -g eas-cli
