@@ -81,7 +81,8 @@ jobs:
           echo "Target architectures: $ARCHS"
           sed -i "s/^reactNativeArchitectures=.*/reactNativeArchitectures=$ARCHS/" android/gradle.properties
           sed -i "s/^org.gradle.jvmargs=.*/org.gradle.jvmargs=-Xmx4096m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8/" android/gradle.properties
-          echo "org.gradle.workers.max=2" >> android/gradle.properties
+          printf '\norg.gradle.workers.max=2\n' >> android/gradle.properties
+          tail -n 6 android/gradle.properties
           chmod +x android/gradlew
 
       - name: Setup Gradle caching
